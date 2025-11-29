@@ -764,18 +764,21 @@
 
     <script>
       // ---------- API CONFIG ----------
-      const API_BASE = 'https://grubforgrabs.duckdns.org/';
-      
-      async function apiGet(path) {
-        const url = API_BASE + path;
-        const res = await fetch(url, {
-          headers: { Accept: "application/json" },
-        });
-        if (!res.ok)
-          throw new Error("API GET " + path + " failed: " + res.status);
-        return res.json();
-      }
+     // Use the DuckDNS base only on GitHub Pages
+const IS_GHPAGES = location.hostname.endsWith('github.io');
 
+// IMPORTANT: no trailing slash
+const API_BASE = IS_GHPAGES
+  ? 'https://grubforgrabs.duckdns.org'
+  : 'http://ec2-18-171-204-197.eu-west-2.compute.amazonaws.com:3000';
+
+// Safe URL join
+async function apiGet(path) {
+  const url = new URL(path, API_BASE).toString(); // joins correctly
+  const res = await fetch(url, { headers: { Accept: 'application/json' } });
+  if (!res.ok) throw new Error("API GET " + path + " failed: " + res.status);
+  return res.json();
+}
       // ---------- Adapters (normalize API -> UI) ----------
       const PLACEHOLDER_STORE_IMG = "https://placehold.co/96x72?text=Store";
       const PLACEHOLDER_BANNER = "https://placehold.co/1200x180?text=Store";

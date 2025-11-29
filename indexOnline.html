@@ -764,9 +764,8 @@
 
     <script>
       // ---------- API CONFIG ----------
-      const API_BASE =
-        "http://ec2-18-171-204-197.eu-west-2.compute.amazonaws.com:3000";
-
+      const API_BASE = 'https://grubforgrabs.duckdns.org/';
+      
       async function apiGet(path) {
         const url = API_BASE + path;
         const res = await fetch(url, {
